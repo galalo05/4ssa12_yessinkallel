@@ -14,7 +14,7 @@ services:
 
   backend:
     build: ./backend
-    image: nomprenom_classe_nomprojet:latest
+    image: yessinkallel_4ssa12_appgestionprojets:latest
     container_name: devops-spring-backend
     depends_on:
       - mysql

@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         // Format demande: nomprenom_classe_nomProjet
-        DOCKER_IMAGE = "nomprenom_classe_appgestionprojets"
+        DOCKER_IMAGE = "yessinkallel_4ssa12_appgestionprojets"
         DOCKER_TAG = "${BUILD_NUMBER}"
     }
 
