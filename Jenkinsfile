@@ -1,11 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven-3'
-        jdk 'JDK-17'
-    }
-
     environment {
         // Format demande: nomprenom_classe_nomProjet
         DOCKER_IMAGE = "yessinkallel_4ssa12_appgestionprojets"
@@ -22,7 +17,7 @@ pipeline {
         stage('Maven Build & Package') {
             steps {
                 dir('backend') {
-                    sh 'mvn clean install package -DskipTests'
+                    sh 'chmod +x mvnw && ./mvnw clean install package -DskipTests'
                 }
             }
         }
@@ -31,7 +26,7 @@ pipeline {
             steps {
                 dir('backend') {
                     withSonarQubeEnv('SonarQube') {
-                        sh 'mvn sonar:sonar'
+                        sh './mvnw sonar:sonar'
                     }
                 }
             }
