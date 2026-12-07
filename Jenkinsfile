@@ -26,7 +26,7 @@ pipeline {
             steps {
                 dir('backend') {
                     withSonarQubeEnv('SonarQube') {
-                        sh './mvnw sonar:sonar'
+                        sh './mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
                     }
                 }
             }
