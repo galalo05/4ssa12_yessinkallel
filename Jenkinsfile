@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -55,6 +56,13 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh 'docker compose up -d --build mysql backend'
+            }
+        }
+	stage('Docker Deploy') {
+            steps {
+                sh 'docker rm -f devops-mysql devops-prometheus devops-grafana devops-spring-backend devops-frontend 2>/dev/null || true'
+                sh 'docker compose up -d --build mysql backend prometheus grafana'
+                sh 'docker ps'
             }
         }
     }
